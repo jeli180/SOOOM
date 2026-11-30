@@ -71,9 +71,21 @@ package type_pkg;
     logic [REG_WIDTH - 1:0] ps1, ps2, pd, pd_old;
   } renamed_instruction_t;
 
+  //Dispatch
   typedef struct packed {
-    logic [REG_WIDTH - 1:0] cur, old;
-  } register_map_frame_t;
+    logic memtoreg;
+    logic memstore;
+    logic regwrite;
+    logic branch;
+    logic jal;
+    logic jalr;
+    logic [31:0] pc;
+    logic [REG_WIDTH - 1:0] pd, pd_old;
+    logic [4:0] rd;
+    logic 
+  }
+
+  
 
 endpackage
 
