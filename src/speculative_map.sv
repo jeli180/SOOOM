@@ -32,7 +32,7 @@ module speculative_map #(parameter NUM_REGISTERS = 64) (
   logic [1:0] free_valids;
 
   //find first 2 free regs from the free bus, return the encoded regs and 2 valid bits
-  first_2_on #(NUM_REGISTERS) find_free (
+  first_2_on #(NUM_REGISTERS, 1) find_free (
     .in(free),
     .out(free_regs),
     .valid(free_valids)

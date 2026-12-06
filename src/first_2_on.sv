@@ -1,5 +1,6 @@
 module first_2_on #(
   parameter int WIDTH = 64,
+  parameter int START_IDX = 0,
   localparam int INDEX_WIDTH = (WIDTH > 1) ? $clog2(WIDTH) : 1
 ) (
   input logic [WIDTH - 1:0] in,
