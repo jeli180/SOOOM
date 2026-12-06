@@ -49,7 +49,7 @@ module issue_buffer #(
 
   assign dispatch_ready = $countones(valid) <= ISSUE_DEPTH - 2;
 
-  first_2_on #(ISSUE_DEPTH, 0) f2o (
+  first_2_on #(.WIDTH(ISSUE_DEPTH)) f2o (
     .in(~valid),
     .out(free_entries),
     .valid() //not needed since guaranteed to be valid on handshake

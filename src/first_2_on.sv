@@ -12,7 +12,7 @@ module first_2_on #(
     out   = '0;
     valid = '0;
 
-    for (int i = 1; i < WIDTH; i++) begin //don't select reg0
+    for (int i = START_IDX; i < WIDTH; i++) begin //don't select reg0
       if (in[i]) begin
         if (!valid[0]) begin
           out[0]   = INDEX_WIDTH'(i);
