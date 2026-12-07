@@ -105,6 +105,12 @@ module decode (
           out[i].aluop = ADD;
           out[i].imm = {in[i][31:12], 12'b0};
         end
+        7'b0101111: begin //lrsc
+          out[i].regwrite = 1'b1;
+          out[i].atomic = 1'b1;
+          out[i].memtoreg = !in[i][27];
+          out[i].memstore = in[i][27];
+        end
         default:;
       endcase
       out[i].rd = out[i].regwrite ? in[i][11:7] : '0;

@@ -31,6 +31,7 @@ module rename #(parameter NUM_REGISTERS = 64) (
       rd[i] = in[i].rd;
       out[i].memtoreg = in[i].memtoreg;
       out[i].memstore = in[i].memstore;
+      out[i].atomic = in[i].atomic;
       out[i].regwrite = in[i].regwrite;
       out[i].rs1 = in[i].rs1;
       out[i].rs2 = in[i].rs2;

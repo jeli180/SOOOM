@@ -50,6 +50,7 @@ package type_pkg;
   typedef struct packed {
     logic memtoreg;
     logic memstore;
+    logic atomic;
     logic regwrite;
     logic [4:0] rs1;
     logic [4:0] rs2;
@@ -72,6 +73,7 @@ package type_pkg;
     //decoded_instruction_t
     logic memtoreg;
     logic memstore;
+    logic atomic;
     logic regwrite;
     logic [4:0] rs1;
     logic [4:0] rs2;
@@ -95,6 +97,7 @@ package type_pkg;
   typedef struct packed {
     logic memtoreg;
     logic memstore;
+    logic atomic;
     logic regwrite;
     logic branch;
     logic jal;
@@ -108,6 +111,7 @@ package type_pkg;
   typedef struct packed {
     logic memtoreg;
     logic memstore;
+    logic atomic;
     logic regwrite;
     logic alusrc;
     logic branch;

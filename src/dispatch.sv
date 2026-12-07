@@ -62,6 +62,7 @@ module dispatch #(
       //rob
       rob_out[i].memtoreg = in[i].memtoreg;
       rob_out[i].memstore = in[i].memstore;
+      rob_out[i].atomic = in[i].atomic;
       rob_out[i].regwrite = in[i].regwrite;
       rob_out[i].branch = in[i].branch;
       rob_out[i].jal = in[i].jal;
@@ -75,6 +76,7 @@ module dispatch #(
       //issue queue
       out[i].memtoreg = in[i].memtoreg;
       out[i].memstore = in[i].memstore;
+      out[i].atomic = in[i].atomic;
       out[i].regwrite = in[i].regwrite;
       out[i].alusrc = in[i].alusrc;
       out[i].branch = in[i].branch;

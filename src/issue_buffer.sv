@@ -91,6 +91,12 @@ module issue_buffer #(
           if (ready_registers[frames[i].ps1] && ready_registers[frames[i].ps2]) ready_mask[i] = 1'b1;
         end
       end
+
+      //lr needs to be at RoB head
+      if (frames[i].memtoreg && frames[i].atomic) begin
+        if (frames[i].rob_idx != rob_head) ready_mask[i] = 1'b0;
+      end
+
       //type_mask
       type_mask[i] = frames[i].memtoreg || frames[i].memstore;
     end
