@@ -11,7 +11,7 @@ module fetch_buffer #(parameter DEPTH = 16) (
   input logic flush,
 
   //decode interface
-  output logic [1:0][31:0] instructions_out,
+  output logic [1:0][31:0] instructions_out, pc_out, pc_next_out,
 
   //decode buffer interface
   output logic decode_valid,
@@ -22,15 +22,16 @@ module fetch_buffer #(parameter DEPTH = 16) (
 
   logic [PTR_WIDTH:0] wptr, next_wptr, rptr, next_rptr, free_entries, used_entries;
 
-  logic [DEPTH - 1:0][31:0] frames, next_frames;
+  // Each entry holds the instruction, its PC, and its predicted next PC.
+  logic [DEPTH - 1:0][95:0] frames, next_frames;
 
   assign used_entries = wptr - rptr;
   assign free_entries = DEPTH - used_entries;
   assign fetch_ready = (free_entries >= $countones(mask) || (free_entries >= 2 && decode_ready)) && !flush;
   assign decode_valid = (used_entries >= 2) && !flush;
 
-  assign instructions_out[0] = frames[rptr[PTR_WIDTH - 1:0]];
-  assign instructions_out[1] = frames[rptr[PTR_WIDTH - 1:0] + 1];
+  assign {instructions_out[0], pc_out[0], pc_next_out[0]} = frames[rptr[PTR_WIDTH - 1:0]];
+  assign {instructions_out[1], pc_out[1], pc_next_out[1]} = frames[rptr[PTR_WIDTH - 1:0] + 1];
 
   always_comb begin
     //internal
@@ -43,7 +44,7 @@ module fetch_buffer #(parameter DEPTH = 16) (
       if (fetch_ready && fetch_valid) begin
         for (int i = 0; i < 4; ++i) begin
           if (mask[i]) begin
-            next_frames[next_wptr[PTR_WIDTH - 1:0]] = instructions_in[i];
+            next_frames[next_wptr[PTR_WIDTH - 1:0]] = {instructions_in[i], pc[i], pc_next[i]};
             next_wptr = next_wptr + 1;
           end
         end

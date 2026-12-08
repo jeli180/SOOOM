@@ -65,9 +65,8 @@ module decode (
           out[i].imm = {{21{in[i][31]}}, in[i][30:25], in[i][11:7]};
         end
         7'b1100011: begin //branch
-          out[i].alusrc = 1'b1; //use alu to PC + imm
           out[i].branch = 1'b1;
-          out[i].aluop = ADD;
+          out[i].aluop = SUB;
           out[i].imm = {{20{in[i][31]}}, in[i][7], in[i][30:25], in[i][11:8], 1'b0};
           case (in[i][14:12])
             3'd0: out[i].btype = BEQ;
@@ -95,6 +94,7 @@ module decode (
         end
         7'b0110111: begin //lui
           out[i].regwrite = 1'b1;
+          out[i].alusrc = 1'b1;
           out[i].lui = 1'b1;
           out[i].imm = {in[i][31:12], 12'b0};
         end

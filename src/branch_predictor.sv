@@ -57,7 +57,7 @@ module branch_predictor #(
           next_block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].target = update_target[i];
           next_block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].state = update_taken[i] ? WEAK_TAKEN : STRONG_NOT_TAKEN;
         end else begin
-          next_block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].target = update_target[i];
+          if (update_taken[i]) next_block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].target = update_target[i];
           case (block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].state)
             STRONG_NOT_TAKEN: begin
               next_block[update_pc[i][4+:BLOCK_WIDTH]].entry[update_pc[i][3:2]].state = update_taken[i] ? WEAK_NOT_TAKEN : STRONG_NOT_TAKEN;
